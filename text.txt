@@ -1,0 +1,15 @@
+Sơ đồ cấu trúc: * Champion (Abstract Base Class - ABC) đóng vai trò là "giao kèo" (contract), định nghĩa các thuộc tính và phương thức bắt buộc.
+
+Warrior và Mage kế thừa Champion. Các lớp này cụ thể hóa logic chiến đấu mà không làm ảnh hưởng đến cấu trúc tổng thể của hệ thống.
+
+Phân tích Đa hình (Polymorphism):
+
+Hàm calculate_skill_damage() được định nghĩa là @abstractmethod trong lớp cha. Mỗi lớp con thực thi (implement) logic riêng dựa trên đặc tính hệ tộc.
+
+Lợi ích: Khi Studio muốn thêm hệ mới (như Assassin), bạn chỉ cần tạo class mới kế thừa Champion và định nghĩa lại hàm này. Hệ thống quản lý chính không cần thay đổi bất kỳ dòng code nào (tuân thủ Open/Closed Principle).
+
+Phân tích Nạp chồng toán tử:
+
+__add__: Cho phép linh hoạt cộng dồn giữa Champion với Champion hoặc với int/float. Khi cộng với int/float, chúng ta kiểm tra kiểu dữ liệu của other để xử lý việc khởi tạo tổng từ 0.
+
+__gt__: Giúp mã nguồn so sánh trực quan if c1 > c2, làm code trở nên tường minh và dễ đọc hơn thay vì gọi getter lồng nhau.
